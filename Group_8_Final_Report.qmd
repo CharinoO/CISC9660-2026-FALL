@@ -310,16 +310,8 @@ Group 8. (2026). *NYC 311 Response Time*, slide 5, and *Group 8 – Final Code (
 
 This document embeds the saved results so it can render without downloading the data or fitting the models. The sections below contain the notebook’s Python code in execution order. To reproduce the analysis, run them in a Python notebook with pandas, NumPy, requests, urllib3, seaborn, matplotlib, scikit-learn, statsmodels and IPython installed. The first run downloads the monthly CSV files if they are absent. NYC can revise the source records, so a fresh download may give different counts.
 
-### Python Code
+## Python Code
 
-```python
-summary_data = closed.assign(month=closed["created_date"].dt.to_period("M"))
-display(summary_data["hours"].describe())
-for keys in [["complaint_type"], ["month"], ["complaint_type", "month"]]:
-    summary = (summary_data.groupby(keys, observed=True)["hours"]
-               .agg(requests="size", median_hours="median").reset_index())
-    display(summary.round(2))
-    summary.to_csv("_".join(keys) + "_medians.csv", index=False)
 ```
 
 <details>
