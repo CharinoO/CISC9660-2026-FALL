@@ -18,6 +18,9 @@ execute:
   enabled: false
 ---
 
+Group Repository Link: [Group 8 - Submission](https://drive.google.com/drive/folders/1E_LRqP2M8tW1MLZHS4prTiPWDMG6iRq_?usp=drive_link)
+
+
 ## 1. Introduction and Background
 
 New Yorkers can contact NYC 311 around the clock to ask about city services or report a problem. Someone checking a school closure may only need information. A tenant reporting a loss of heat or a resident reporting illegal parking may need a city agency to act.
@@ -307,9 +310,7 @@ Group 8. (2026). *NYC 311 Response Time*, slide 5, and *Group 8 – Final Code (
 
 This document embeds the saved results so it can render without downloading the data or fitting the models. The sections below contain the notebook’s Python code in execution order. To reproduce the analysis, run them in a Python notebook with pandas, NumPy, requests, urllib3, seaborn, matplotlib, scikit-learn, statsmodels and IPython installed. The first run downloads the monthly CSV files if they are absent. NYC can revise the source records, so a fresh download may give different counts.
 
-### Additional summary calculations
-
-Run this block after cleaning the monthly files in the notebook. The calculations use all valid closed tickets before trimming. Each table includes its denominator. Months with no observations have no estimated median.
+### Python Code
 
 ```python
 summary_data = closed.assign(month=closed["created_date"].dt.to_period("M"))

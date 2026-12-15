@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="author" content="Group 8 · Fares Mohamed, Mai Anh Tran, Xingli Wang, and Charino Oldan">
+<meta name="author" content="Group 8 · Charino Oldan, Fares Mohamed, Mai Anh Tran, and Simon (Xingli Wang)">
 
 <title>NYC 311 Response Time</title>
 <style>
@@ -2239,7 +2239,7 @@ vertical-align: -.125em;
     <div>
     <div class="quarto-title-meta-heading">Author</div>
     <div class="quarto-title-meta-contents">
-             <p>Group 8 · Fares Mohamed, Mai Anh Tran, Xingli Wang, and Charino Oldan </p>
+             <p>Group 8 · Charino Oldan, Fares Mohamed, Mai Anh Tran, and Simon (Xingli Wang) </p>
           </div>
   </div>
     
@@ -2252,16 +2252,15 @@ vertical-align: -.125em;
 </header>
 
 
+<p>Group Repository Link: <a href="https://drive.google.com/drive/folders/1E_LRqP2M8tW1MLZHS4prTiPWDMG6iRq_?usp=drive_link">Group 8 - Submission</a></p>
 <section id="introduction-and-background" class="level2">
 <h2 class="anchored" data-anchor-id="introduction-and-background">1. Introduction and Background</h2>
-<p><em>Fares Mohamed</em></p>
 <p>New Yorkers can contact NYC 311 around the clock to ask about city services or report a problem. Someone checking a school closure may only need information. A tenant reporting a loss of heat or a resident reporting illegal parking may need a city agency to act.</p>
 <p>When NYC 311 creates a service request, it records the creation time, assigns a tracking number and routes the case to the responsible agency. The agency updates the ticket and records a closing timestamp. We use these timestamps to measure <strong>response time as the elapsed time from creation to administrative closure</strong>. A resident may hear from the agency earlier, and closing a ticket does not establish when the underlying problem was fixed.</p>
 <p>Our study covers requests created from January through October 2026. We estimate how long a request will stay open and whether it will close within three days using information available at submission.</p>
 </section>
 <section id="motivation" class="level2">
 <h2 class="anchored" data-anchor-id="motivation">2. Motivation</h2>
-<p><em>Fares Mohamed</em></p>
 <p>A tenant waiting for heat and a driver reporting a blocked driveway face different consequences from a long wait. A realistic estimate can help each decide when to follow up. For the city, the same information can guide staffing and reveal where similar requests have different outcomes across neighborhoods.</p>
 <section id="prediction-and-inference" class="level3">
 <h3 class="anchored" data-anchor-id="prediction-and-inference">Prediction and inference</h3>
@@ -2292,7 +2291,7 @@ vertical-align: -.125em;
 </tr>
 <tr class="even">
 <td style="text-align: left;">H4 · Time of year</td>
-<td style="text-align: left;">Do January and February differ from March through October?</td>
+<td style="text-align: left;">Does closure time differ across different times of the year?</td>
 </tr>
 </tbody>
 </table>
@@ -2301,7 +2300,6 @@ vertical-align: -.125em;
 </section>
 <section id="dataset-and-variables" class="level2">
 <h2 class="anchored" data-anchor-id="dataset-and-variables">3. Dataset and Variables</h2>
-<p><em>Charino Oldan</em></p>
 <p>We used <a href="https://data.cityofnewyork.us/d/erm2-nwe9">NYC Open Data’s 311 service requests</a>. Each record represents one request. The downloader divides the study period into calendar months, sorts each API page by creation time and request ID, and checks downloaded row counts before saving each file. The recorded run reused ten cached files. The seven fields used were creation and closure timestamps, status, agency, complaint type, borough and submission channel.</p>
 <section id="defining-a-delay" class="level3">
 <h3 class="anchored" data-anchor-id="defining-a-delay">Defining a delay</h3>
@@ -2397,7 +2395,6 @@ vertical-align: -.125em;
 </section>
 <section id="summary-statistics" class="level2">
 <h2 class="anchored" data-anchor-id="summary-statistics">4. Summary Statistics</h2>
-<p><em>Charino Oldan</em></p>
 <section id="what-does-a-typical-wait-look-like" class="level3">
 <h3 class="anchored" data-anchor-id="what-does-a-typical-wait-look-like">What does a typical wait look like?</h3>
 <p>The group’s presentation reported a median of 8.10 hours and a mean of 127.21 hours. A small share of very long cases pulls the average well above what most residents experience.</p>
@@ -2583,7 +2580,6 @@ Figure 4: Mean and median hours for the ten agencies with the most requests. Ra
 </section>
 <section id="methods" class="level2">
 <h2 class="anchored" data-anchor-id="methods">5. Methods</h2>
-<p><em>Xingli Wang</em></p>
 <p>We fit two models for each set of predictors. Ordinary least squares estimates the natural logarithm of one plus elapsed hours. Logistic regression estimates the probability that a request takes longer than 72 hours. We flag a delay when that probability reaches 0.50.</p>
 <table class="caption-top table">
 <colgroup>
@@ -2627,7 +2623,6 @@ Figure 4: Mean and median hours for the ten agencies with the most requests. Ra
 </section>
 <section id="model-evaluation-and-results" class="level2">
 <h2 class="anchored" data-anchor-id="model-evaluation-and-results">6. Model Evaluation and Results</h2>
-<p><em>Xingli Wang</em></p>
 <section id="chronological-evaluation" class="level3">
 <h3 class="anchored" data-anchor-id="chronological-evaluation">Chronological evaluation</h3>
 <p>We trained on 160,000 cases and tested on 40,000. We ordered requests by creation timestamp and reserved the latest 20% for evaluation. The cutoff fell on August 31, so different requests from that date appear on each side. We replaced month indicators with a January–February flag because the training period lacked later calendar months.</p>
@@ -2998,9 +2993,8 @@ Figure 8: A random sample of 20,000 residuals from the additive inference model
 <section id="appendix-python-analysis" class="level2">
 <h2 class="anchored" data-anchor-id="appendix-python-analysis">Appendix · Python analysis</h2>
 <p>This document embeds the saved results so it can render without downloading the data or fitting the models. The sections below contain the notebook’s Python code in execution order. To reproduce the analysis, run them in a Python notebook with pandas, NumPy, requests, urllib3, seaborn, matplotlib, scikit-learn, statsmodels and IPython installed. The first run downloads the monthly CSV files if they are absent. NYC can revise the source records, so a fresh download may give different counts.</p>
-<section id="additional-summary-calculations" class="level3">
-<h3 class="anchored" data-anchor-id="additional-summary-calculations">Additional summary calculations</h3>
-<p>Run this block after cleaning the monthly files in the notebook. The calculations use all valid closed tickets before trimming. Each table includes its denominator. Months with no observations have no estimated median.</p>
+<section id="python-code" class="level3">
+<h3 class="anchored" data-anchor-id="python-code">Python Code</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>summary_data <span class="op">=</span> closed.assign(month<span class="op">=</span>closed[<span class="st">&quot;created_date&quot;</span>].dt.to_period(<span class="st">&quot;M&quot;</span>))</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>display(summary_data[<span class="st">&quot;hours&quot;</span>].describe())</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> keys <span class="kw">in</span> [[<span class="st">&quot;complaint_type&quot;</span>], [<span class="st">&quot;month&quot;</span>], [<span class="st">&quot;complaint_type&quot;</span>, <span class="st">&quot;month&quot;</span>]]:</span>
