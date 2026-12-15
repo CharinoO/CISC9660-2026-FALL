@@ -304,8 +304,6 @@ Residuals form distinct bands and their spread changes across fitted values. The
 
 NYC Open Data. [311 Service Requests](https://data.cityofnewyork.us/d/erm2-nwe9). NYC311. [Service Request Status](https://portal.311.nyc.gov/article/?kanumber=KA-01066).
 
-Group 8. (2026). *NYC 311 Response Time*, slide 5, and *Group 8 – Final Code (1)*, executed notebook. CIS 9660, Baruch College.
-
 ## Appendix · Python analysis
 
 This document embeds the saved results so it can render without downloading the data or fitting the models. The sections below contain the notebook’s Python code in execution order. To reproduce the analysis, run them in a Python notebook with pandas, NumPy, requests, urllib3, seaborn, matplotlib, scikit-learn, statsmodels and IPython installed. The first run downloads the monthly CSV files if they are absent. NYC can revise the source records, so a fresh download may give different counts.
