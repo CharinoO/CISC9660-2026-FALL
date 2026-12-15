@@ -312,7 +312,6 @@ This document embeds the saved results so it can render without downloading the 
 
 ## Python Code
 
-```
 
 <details>
 <summary>Setup and monthly downloads</summary>
